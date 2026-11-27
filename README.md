@@ -65,6 +65,9 @@ Codeberg e outros Forgejo/Gitea, para recomps, ports e emuladores.
   backup.
 - **Receitas automáticas** para projetos que precisam de preparo: o Nexo roda o setup, compila
   shaders e até **monta o jogo a partir dos seus NSP/NSZ do Switch**, sem ferramentas externas.
+- **Versão estável e versão de teste lado a lado**: quando o projeto publica nightlies, instale as
+  duas. Cada uma tem a sua pasta e os seus updates (a de teste só recebe nightlies), no mesmo card,
+  com os selos **Estável** e **Em teste**.
 
 **Jogar**
 - Jogar direto ou pelo launcher do projeto, com o tempo jogado contado.
@@ -113,6 +116,10 @@ Codeberg e outros Forgejo/Gitea, para recomps, ports e emuladores.
 **Todos os projetos de um jogo, do mais recomendado ao menos**
 
 ![Projetos de um jogo](docs/capturas/projetos.jpg)
+
+**Versão estável e versão de teste do mesmo projeto, cada uma com os seus updates**
+
+![Versão estável e versão de teste](docs/capturas/canais.jpg)
 
 **Armazenamento: quanto cada jogo ocupa e o que dá para liberar**
 

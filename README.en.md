@@ -64,6 +64,9 @@ Forgejo/Gitea hosts, for recomps, ports and emulators.
   first.
 - **Automatic recipes** for projects that need setup: Nexo runs the setup, builds shaders and can even
   **assemble the game from your Switch NSP/NSZ files**, with no external tools.
+- **Stable and test versions side by side**: when a project publishes nightlies, install both. Each
+  has its own folder and updates (the test one only gets nightlies), on the same card, with
+  **Stable** and **Testing** badges.
 
 **Play**
 - Play directly or through the project's own launcher, with play time tracked.
@@ -113,6 +116,10 @@ Forgejo/Gitea hosts, for recomps, ports and emulators.
 **Every project for a game, from most to least recommended**
 
 ![Projects for a game](docs/capturas/projetos.jpg)
+
+**Stable and test versions of the same project, each with its own updates**
+
+![Stable and test versions](docs/capturas/canais.jpg)
 
 **Storage: how much each game takes up and what you can free**
 

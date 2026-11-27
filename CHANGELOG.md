@@ -6,6 +6,33 @@ O Nexo instalado avisa quando sai uma versão nova e só atualiza com o seu OK.
 
 *English summary at the end of each version.*
 
+## [1.6.0] — 27/11/2026
+
+### Novidades
+- **Versão estável e versão de teste lado a lado**: quando um projeto publica versões de teste
+  (nightly) além das estáveis, o Nexo deixa ter as duas instaladas ao mesmo tempo.
+  - Cada uma fica na sua pasta e recebe os seus updates: a estável só recebe versões estáveis e a de
+    teste só recebe as nightlies. Uma nunca troca a outra.
+  - As duas ficam no mesmo card. Na página aparece **Versão estável** (verde) ou **Versão de
+    teste** (amarela), e a lista mostra as duas com os selos **Estável** e **Em teste**.
+  - Num projeto que publica nightlies e ainda não tem a versão de teste no catálogo, a página mostra
+    o botão **Instalar a versão de teste também**.
+- **KytyPS5-Native** no catálogo de emuladores (PlayStation 5, Linux), com a versão estável e a
+  nightly.
+
+### Correções
+- Um projeto que só tem build de Linux não instala mais, no Windows, um arquivo qualquer da release
+  achando que é a versão de Windows (o Nexo avisa que não há build para este sistema).
+
+### English
+**Stable and test versions side by side**: when a project publishes test builds (nightlies) next to
+its stable releases, Nexo can keep both installed. Each has its own folder and updates: the stable
+one only gets stable releases and the test one only gets nightlies. Both share one card, with
+**Stable version** / **Test version** badges on the page and **Stable** / **Testing** in the list. A
+project that publishes nightlies shows an **Also install the test version** button. New in the
+emulator catalog: **KytyPS5-Native** (PlayStation 5, Linux), stable and nightly. Fixed: a Linux-only
+project no longer installs a random release file on Windows as if it were a Windows build.
+
 ## [1.5.0] — 16/11/2026
 
 ### Novidades
