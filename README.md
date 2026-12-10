@@ -101,6 +101,32 @@ Codeberg e outros Forgejo/Gitea, para recomps, ports e emuladores.
 - O próprio Nexo se atualiza a partir das releases deste repositório, sempre com a sua permissão, e
   só aceita versões com a assinatura do Nexo.
 
+## Atualizar pelo modo jogo (opcional, só Linux)
+
+No modo jogo da Steam (Steam Deck, BC-250, Bazzite, SteamOS...) dá para saber que um jogo do Nexo tem
+versão nova e atualizar ali mesmo, só com o controle, sem ir para a área de trabalho:
+
+1. O card do jogo mostra o selo **Update** quando sai uma versão nova.
+2. Nas opções do jogo aparece **Atualizar**. O Nexo baixa, confere e troca a versão por trás, e a TV
+   mostra só a barra de progresso.
+3. No fim aparece **Jogo atualizado**, e o atalho da Steam já abre a versão nova. Dá para **Cancelar** no
+   meio: a versão de antes continua valendo.
+
+O que você ganha em cada combinação:
+
+| Instalado | O que acontece |
+|---|---|
+| Só o Nexo | Tudo como sempre: atualiza pela janela do Nexo. |
+| Nexo + [BCOS Temas](https://github.com/ShadowBC250/bcos-temas) | O tema funciona normalmente, sem selo nem botão de atualizar. |
+| Nexo + BCOS Temas + [nexo-ponte](https://github.com/ShadowBC250/nexo-ponte) | Selo **Update**, botão **Atualizar** e barra de progresso no modo jogo. |
+
+A nexo-ponte é um plugin do Decky Loader e precisa do Nexo 1.7.0 ou mais novo. No Windows nada disso
+aparece, e o Nexo continua igual.
+
+| Selo Update | Atualizar | Jogo atualizado |
+|---|---|---|
+| ![Selo Update](docs/capturas/gamemode-selo-update.png) | ![Atualizar](docs/capturas/gamemode-atualizar.png) | ![Jogo atualizado](docs/capturas/gamemode-atualizado.png) |
+
 ## Capturas
 
 | Descobrir | Página do jogo |

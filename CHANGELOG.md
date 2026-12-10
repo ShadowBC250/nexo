@@ -6,6 +6,37 @@ O Nexo instalado avisa quando sai uma versão nova e só atualiza com o seu OK.
 
 *English summary at the end of each version.*
 
+## [1.7.0] — 10/12/2026
+
+### Novidades
+- **Integração com o modo jogo da Steam (opcional, só no Linux)**: comandos novos do `nexo-cli` para
+  o plugin nexo-ponte do Decky, que deixa o tema BCOS Temas mostrar "Update" e um botão "Atualizar"
+  nos jogos do Nexo. Sem o plugin, nada muda. Detalhes em `docs/nexo-ponte.md`.
+  - `nexo-cli contrato`, `nexo-cli steam mapa --json`, `nexo-cli estado --json` (sem internet),
+    `nexo-cli verificar --json` e `nexo-cli atualizar <id> --json` (andamento em JSON, uma
+    atualização por vez, recusa com o jogo aberto, cancela limpo com SIGTERM e não deixa a máquina
+    suspender enquanto roda).
+  - `nexo-cli checagem-auto ligar|desligar|status`: timer do systemd do usuário que procura updates
+    2 min depois de ligar e a cada 6 h. Vem desligado.
+  - No Windows esses comandos não aparecem e respondem "só no Linux". Os comandos de sempre e a
+    janela não mudaram.
+
+### Melhorias
+- Um cancelamento que chega durante a extração de um update agora é atendido antes da troca de
+  versão: a versão de antes continua valendo.
+
+### Correções
+- Uma versão guardada cuja pasta foi apagada agora é baixada de novo, em vez de deixar o jogo
+  apontando para o nada.
+
+### English
+**Steam Game Mode integration (optional, Linux only)**: new `nexo-cli` commands with JSON output for
+the nexo-ponte Decky plugin (`contrato`, `steam mapa --json`, `estado --json`, `verificar --json`,
+`atualizar <id> --json`) and an optional user systemd timer (`checagem-auto`, off by default).
+Existing commands and the window are unchanged. A cancel that arrives while an update is unpacking is
+now honored before the version switch. A kept version whose folder was deleted is now downloaded again
+instead of leaving the game pointing at nothing.
+
 ## [1.6.0] — 27/11/2026
 
 ### Novidades

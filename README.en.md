@@ -101,6 +101,32 @@ Forgejo/Gitea hosts, for recomps, ports and emulators.
 - Nexo updates itself from this repository's releases, always asking first, and only accepts
   versions signed by Nexo.
 
+## Update from Game Mode (optional, Linux only)
+
+In Steam's Game Mode (Steam Deck, BC-250, Bazzite, SteamOS...) you can see that a Nexo game has a new
+version and update it right there, with just the controller, without going to the desktop:
+
+1. The game's card shows an **Update** badge when a new version is out.
+2. The game's options get an **Update** button. Nexo downloads, checks and switches the version in the
+   background, and the TV shows only a progress bar.
+3. At the end you see **Game updated**, and the Steam shortcut already opens the new version. You can
+   **Cancel** midway: the previous version stays in use.
+
+What each combination gives you:
+
+| Installed | What happens |
+|---|---|
+| Nexo only | Same as always: update from the Nexo window. |
+| Nexo + [BCOS Temas](https://github.com/ShadowBC250/bcos-temas) | The theme works as usual, with no badge or update button. |
+| Nexo + BCOS Temas + [nexo-ponte](https://github.com/ShadowBC250/nexo-ponte) | **Update** badge, **Update** button and progress bar in Game Mode. |
+
+nexo-ponte is a Decky Loader plugin and needs Nexo 1.7.0 or newer. On Windows none of this shows up,
+and Nexo stays the same.
+
+| Update badge | Update | Game updated |
+|---|---|---|
+| ![Update badge](docs/capturas/gamemode-selo-update.png) | ![Update](docs/capturas/gamemode-atualizar.png) | ![Game updated](docs/capturas/gamemode-atualizado.png) |
+
 ## Screenshots
 
 | Discover | Game page |
