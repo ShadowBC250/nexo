@@ -6,6 +6,100 @@ O Nexo instalado avisa quando sai uma versão nova e só atualiza com o seu OK.
 
 *English summary at the end of each version.*
 
+## [1.7.1] — 12/12/2026
+
+### Novidades
+- **Longshot (Ocarina of Time do Switch 2) atualiza e remonta sozinho.** O programa que o Longshot
+  baixa é só o montador: a cada versão nova o jogo tem de ser montado de novo a partir do seu `.nup`.
+  Agora o "Atualizar" (janela, `nexo-cli atualizar` e o botão do modo jogo) baixa a versão nova, leva o
+  perfil `default/` (saves, configurações e o .nup que o jogo já conhece) e roda
+  `Longshot build --profile <versão>/default --upscaler fsr4 --accept-licenses amd --compile-shaders most`
+  com a barra de progresso do próprio Longshot (10 a 20 min). Se a montagem falhar, o jogo continua
+  na versão de antes. O atalho da Steam (`nexo --jogar longshot`) segue abrindo a versão atual.
+  - O `.nup` é opcional: escolha com `nexo-cli entrada longshot nup <arquivo>` (ou na página do jogo);
+    sem escolher, vale o que o perfil já conhece. O jogo lê o .nup de onde ele está: não mova depois.
+  - O catálogo passou a procurar o arquivo certo da release (`longshot-builder-*-recomplauncher.zip`).
+  - Validado no Linux (BC-250). No Windows a receita existe, mas fica como experimental.
+
+### Melhorias
+- **Preparo: progresso no formato do RecompLauncher** (`progress <0..1> <etapa>` e `error <texto>`),
+  usado por projetos que seguem o padrão dele, como o Longshot.
+- **Um jogo que você adicionou à mão** (`meus-recomps.json`) para o mesmo repositório de um projeto do
+  catálogo agora usa a receita de preparo do catálogo, se não tiver a sua. Antes o update desse jogo
+  só baixava o programa.
+- **Abrir direto no jogo**: o atalho da Steam do The Last Guardian e do Savage Wind (Breath of the
+  Wild) abre o jogo sem passar pelo launcher do projeto (`--play`); toda instalação nova já nasce assim.
+- **Preparo sem tela usa a tela do modo jogo**, e o Savage Wind monta pelo `setup --json`: a remontagem
+  do Breath of the Wild e do Tears of the Kingdom roda pelo botão "Atualizar" da TV.
+
+### Correções
+- **Linux: os botões da janela não travam mais.** Depois de arrastar a janela pela barra de cima, o
+  KDE não avisava que o mouse foi solto, e o Nexo parava de responder aos cliques e ao controle (o
+  programa continuava aberto). Agora o Nexo solta o arrasto sozinho.
+- **Linux: controle.** O Nexo lê o controle mesmo quando o sistema o lista como `Handlers=eventN jsM`,
+  e um controle que some (Bluetooth que cai, controle virtual da Steam recriado) não deixa mais um
+  botão preso como apertado.
+- **Canal estável não oferece versão de teste**: ignora nightlies e etiquetas móveis, mesmo quando a
+  versão estável some da lista do GitHub.
+- **Uma instalação ou atualização por vez em todo o Nexo.** A janela, o `nexo-cli` em modo texto
+  (`instalar`, `atualizar`, `atualizar --todos`, `preparar`, que o timer dos emuladores usa) e o
+  botão "Atualizar" do modo jogo agora usam a mesma trava (`atualizando.lock`). Antes só o
+  `atualizar --json` respeitava a trava, e dois updates podiam rodar juntos.
+  - Se outra estiver rodando, o `nexo-cli` avisa "Outra atualização está rodando (<id>, pid N). Tente
+    de novo quando terminar." e sai com o código 3 (o mesmo do `--json`). A janela mostra o mesmo
+    texto no aviso de baixo, sem travar nada.
+  - Uma trava esquecida (processo que morreu, ou com mais de um dia) continua sendo limpa sozinha.
+    Funciona igual no Windows e no Linux.
+- **A mesma trava nas operações que mexem nas pastas dos jogos.** Voltar para uma versão guardada,
+  remover a versão atual ou uma guardada, desinstalar, apagar versões antigas (inclusive pela tela
+  de Armazenamento) e organizar a biblioteca agora também esperam a trava única: com um update
+  rodando, dão "Outra atualização está rodando (...)" (código 3 no `nexo-cli`, aviso de baixo na
+  janela) em vez de mexer nas pastas ao mesmo tempo. Pré-visualizações (`--simular`, prévia da
+  remoção) não usam a trava.
+- **Os saves acompanham a versão em uso.** Num update lado a lado e ao voltar para uma versão
+  guardada, saves, `user/` e configurações (o que o Nexo já "levava") agora são **movidos**, não
+  copiados: a versão que sai fica sem eles. Mesmo disco: renomeia. Outro disco: copia, confere o
+  tamanho e só depois apaga a origem. Se algo falhar ou o update for cancelado depois, tudo volta e a
+  versão não muda. (Antes o update copiava e deixava os saves nas duas pastas; ao voltar com "Usar
+  esta versão" nada acompanhava.)
+- **Versões pela ponte (só Linux):** `nexo-cli versoes-instaladas`, `usar-versao` e
+  `apagar-versoes <id> <tag>...` com `--json`, para o plugin nexo-ponte; usam a trava única, recusam
+  com o jogo aberto e nunca apagam a versão em uso. `nexo-cli contrato` agora traz
+  `"recursos":["atualizar","versoes"]`. Detalhes em `docs/nexo-ponte.md`.
+
+### English
+**Longshot (Ocarina of Time, Switch 2) now updates and rebuilds itself.** Its download is only the
+builder, so every new version must rebuild the game from your `.nup`. "Update" (window, `nexo-cli
+atualizar`, Game Mode button) now downloads it, carries the `default/` profile (saves, settings, known
+.nup) and runs `Longshot build ... --compile-shaders most` with Longshot's own progress (10-20 min);
+on failure the game stays on the previous version. Optional input `nup`; catalog now matches the
+`longshot-builder-*-recomplauncher.zip` asset. Validated on Linux; Windows recipe is experimental.
+Also: RecompLauncher-style progress (`progress <0..1> <step>`) in recipes, and user-added entries for a
+catalog repo inherit its preparation recipe.
+
+**One install or update at a time across the whole Nexo.** The window, text-mode `nexo-cli`
+(`instalar`, `atualizar`, `atualizar --todos`, `preparar`) and the Game Mode "Update" button now share
+the same lock (`atualizando.lock`). When another one is running, `nexo-cli` says so and exits with code
+3 (same as `--json`), and the window shows the same message in its non-blocking notice. Stale locks
+(dead process, or older than a day) are still cleaned up automatically, on Windows and Linux.
+
+**Same lock for operations that touch game folders.** Use-version, remove, uninstall, clean-old-versions
+and organize-library now take the same single lock ("Another update is running"; exit code 3 in
+`nexo-cli`); previews (`--simular`, removal preview) don't.
+
+**Saves follow the version in use; new `nexo-ponte` version commands.** On a side-by-side update and when
+switching versions (`use_version`, both ways) the Nexo now *moves* saves/settings (rename, or
+copy-verify-delete across disks; everything is restored on failure or cancel) instead of copying them.
+New Linux-only `nexo-cli versoes-instaladas | usar-versao | apagar-versoes ... --json` (single lock,
+refuse with the game open, never delete the version in use); `contrato` now reports `recursos`.
+
+**Also:** Linux window buttons no longer stop responding after dragging the window by the top bar
+(KDE never reported the mouse release); the controller is read even as `Handlers=eventN jsM`, and a
+controller that disappears no longer leaves a button stuck; the stable channel never offers nightlies
+or moving tags; The Last Guardian and Savage Wind shortcuts open the game directly (`--play`); headless
+preparation uses the Game Mode display, so Breath of the Wild and Tears of the Kingdom rebuild from the
+TV "Update" button.
+
 ## [1.7.0] — 10/12/2026
 
 ### Novidades

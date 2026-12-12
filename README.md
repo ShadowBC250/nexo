@@ -123,6 +123,14 @@ O que você ganha em cada combinação:
 A nexo-ponte é um plugin do Decky Loader e precisa do Nexo 1.7.0 ou mais novo. No Windows nada disso
 aparece, e o Nexo continua igual.
 
+**Trocar versão e apagar versões antigas pela TV.** Nos "•••" de cada jogo do Nexo aparecem também:
+- **Trocar versão**: volta para uma versão guardada (ou avança de novo), e os saves vão junto.
+- **Apagar versões antigas**: mostra quanto espaço libera e apaga as versões que não estão em uso. A
+  versão em uso nunca é apagada, e isso não dá para desfazer.
+
+Só uma operação roda por vez: se outra atualização estiver em andamento (pela TV, pela janela ou pelo
+`nexo-cli`), o Nexo avisa e espera. Precisa da nexo-ponte 0.2.0 ou mais nova.
+
 | Selo Update | Atualizar | Jogo atualizado |
 |---|---|---|
 | ![Selo Update](docs/capturas/gamemode-selo-update.png) | ![Atualizar](docs/capturas/gamemode-atualizar.png) | ![Jogo atualizado](docs/capturas/gamemode-atualizado.png) |

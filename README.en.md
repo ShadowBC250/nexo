@@ -123,6 +123,14 @@ What each combination gives you:
 nexo-ponte is a Decky Loader plugin and needs Nexo 1.7.0 or newer. On Windows none of this shows up,
 and Nexo stays the same.
 
+**Switch version and delete old versions from the TV.** Each Nexo game's "•••" menu also gets:
+- **Switch version**: go back to a kept version (or forward again); saves move along.
+- **Delete old versions**: shows how much space it frees and deletes versions not in use. The version
+  in use is never deleted, and this can't be undone.
+
+Only one operation runs at a time: if another update is running (TV, window or `nexo-cli`), Nexo says so
+and waits. Needs nexo-ponte 0.2.0 or newer.
+
 | Update badge | Update | Game updated |
 |---|---|---|
 | ![Update badge](docs/capturas/gamemode-selo-update.png) | ![Update](docs/capturas/gamemode-atualizar.png) | ![Game updated](docs/capturas/gamemode-atualizado.png) |
